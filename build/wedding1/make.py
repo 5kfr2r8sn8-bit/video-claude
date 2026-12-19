@@ -12,11 +12,11 @@ M = lambda n: f'{W}/IMG_{n}.mov'
 SEGS = [
     # v2 (pengguna): semua penuh skrin melintang, tiada tulisan. Last field: framing cy (centre of the 16:9 window in the
     # portrait frame, 0 top .. 1 bottom) or (y0, y1) for a tilt from the sky down to the couple
-    # v3 (pengguna): buang papan 'Welcome'; fokus akad nikah & bunga api (gambar baju sanding pun dikeluarkan)
+    # v4 (pengguna): kepala pengantin perempuan mesti nampak waktu akad. v3: buang papan 'Welcome'; fokus akad nikah & bunga api (gambar baju sanding pun dikeluarkan)
     ('i', P(1628), 3.8, None, 1, 'zout', '', '', 0.43),                # pengantin lelaki
-    ('i', P(1652), 3.2, None, 1, 'zin', '', '', 0.56),                 # gambar akad
-    ('v', M(1656), 1.6, 35.4, 1.0, 'zin', '', '', 0.54),               # lafaz akad (suara asal)
-    ('i', P(1661), 3.2, None, 1, 'zout', '', '', 0.53),                # tandatangan
+    ('i', P(1652), 3.2, None, 1, 'soft', '', '', 0.49),                 # gambar akad
+    ('v', M(1656), 1.6, 35.4, 1.0, 'still', '', '', 0.42),               # lafaz akad (suara asal)
+    ('i', P(1661), 3.2, None, 1, 'soft', '', '', 0.43),                # tandatangan
     ('i', P(1659), 3.8, None, 1, 'zin', '', '', 0.5),                  # doa (melintang asal)
     ('i', P(1664), 3.2, None, 1, 'zout', '', '', 0.46),                # sarung gelang
     ('v', M(1666), 1.0, 8.5, 0.9, 'zin', '', '', 0.45),                # sarung cincin (video)
@@ -64,7 +64,7 @@ for i, s in enumerate(SEGS):
             vf = (f"[0:v]setpts=PTS/{sp},fps=30,scale=1920:-2,"
                   f"crop=1920:1080:0:'max(0,min(ih-1080,({y0}+({y1}-{y0})*(1-cos(PI*min(t/({d:.2f}*0.5),1)))/2)*ih-540))',setsar=1[v]")
         else:               # fill 16:9 at framing fr with a slow zoom
-            k0, k1 = (1.0, 1.08) if move == 'zin' else (1.08, 1.0)
+            k0, k1 = (1.0, 1.0) if move == 'still' else (1.0, 1.08) if move == 'zin' else (1.08, 1.0)   # still: keep the bride's head in frame
             vf = (f"[0:v]setpts=PTS/{sp},fps=30,scale=w='trunc(1920*({k0}+({k1}-{k0})*t/{d:.2f})/2)*2':h=-2:eval=frame,"
                   f"crop=1920:1080:(iw-1920)/2:'max(0,min(ih-1080,{fr}*ih-540))',setsar=1[v]")
         at = 'anull' if sp == 1.0 else f'atempo={sp}'
