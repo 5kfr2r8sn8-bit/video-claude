@@ -10,24 +10,25 @@ P = lambda n: f'{W}/IMG_{n}.jpeg'
 M = lambda n: f'{W}/IMG_{n}.mov'
 # (kind, src, in/dur, out, speed, move, title, sub)
 SEGS = [
-    ('i', P(1642), 4.5, None, 1, 'zin', '', ''),                                   # papan selamat datang (nama & tarikh)
-    ('i', P(1628), 3.8, None, 1, 'zout', 'Pengantin Lelaki', 'SANG RAJA SEHARI'),
-    ('i', P(1652), 3.2, None, 1, 'zin', 'Upacara Akad Nikah', 'DENGAN NAMA ALLAH'),
-    ('v', M(1656), 1.6, 35.4, 1.0, 'zin', '', ''),                                 # lafaz akad (suara asal)
-    ('i', P(1661), 3.2, None, 1, 'zout', 'Tandatangan Dokumen', 'SAH SEBAGAI SUAMI ISTERI'),
-    ('i', P(1659), 3.8, None, 1, 'zin', 'Doa Selamat', 'SEMOGA DIBERKATI'),
-    ('i', P(1664), 3.2, None, 1, 'zout', 'Sarung Gelang', 'TANDA KASIH'),
-    ('v', M(1666), 1.0, 8.5, 0.9, 'zin', 'Sarung Cincin', 'IKATAN SEHIDUP SEMATI'),
-    ('i', P(1682), 3.2, None, 1, 'zout', '', ''),
-    ('i', P(1686), 3.2, None, 1, 'zin', 'Penyerahan Hantaran', 'TANDA INGATAN'),
-    ('i', P(1687), 3.8, None, 1, 'zout', 'Salam Pertama', 'SEBAGAI SUAMI ISTERI'),
-    ('v', M(1696), 0.6, 7.4, 1.0, 'zin', '', ''),                                  # bunga api pancut menyala
-    ('v', M(1697), 11.6, 15.4, 1.0, 'zout', '', ''),                               # melihat bunga api di langit
-    ('v', M(1697), 33.3, 41.8, 1.0, 'zin', '', ''),                                # letupan + depang tangan (kemuncak)
-    ('v', M(1697), 61.3, 65.3, 1.0, 'zout', '', ''),                               # bunga api atas siluet dalam asap
-    ('i', P(1703), 6.5, None, 1, 'zin', '', ''),                                   # penutup: pengantin berdua
+    # v2 (pengguna): semua penuh skrin melintang, tiada tulisan. Last field: framing cy (centre of the 16:9 window in the
+    # portrait frame, 0 top .. 1 bottom) or (y0, y1) for a tilt from the sky down to the couple
+    # v3 (pengguna): buang papan 'Welcome'; fokus akad nikah & bunga api (gambar baju sanding pun dikeluarkan)
+    ('i', P(1628), 3.8, None, 1, 'zout', '', '', 0.43),                # pengantin lelaki
+    ('i', P(1652), 3.2, None, 1, 'zin', '', '', 0.56),                 # gambar akad
+    ('v', M(1656), 1.6, 35.4, 1.0, 'zin', '', '', 0.54),               # lafaz akad (suara asal)
+    ('i', P(1661), 3.2, None, 1, 'zout', '', '', 0.53),                # tandatangan
+    ('i', P(1659), 3.8, None, 1, 'zin', '', '', 0.5),                  # doa (melintang asal)
+    ('i', P(1664), 3.2, None, 1, 'zout', '', '', 0.46),                # sarung gelang
+    ('v', M(1666), 1.0, 8.5, 0.9, 'zin', '', '', 0.45),                # sarung cincin (video)
+    ('i', P(1682), 3.2, None, 1, 'zout', '', '', 0.49),                # sarung cincin
+    ('i', P(1686), 3.2, None, 1, 'zin', '', '', 0.51),                 # hantaran
+    ('i', P(1687), 3.8, None, 1, 'zout', '', '', 0.48),                # bersalaman
+    ('v', M(1696), 0.6, 7.4, 1.0, 'zin', '', '', 0.56),                # bunga api pancut menyala
+    ('v', M(1697), 11.6, 15.4, 1.0, 'pan', '', '', (0.28, 0.72)),      # langit -> pengantin
+    ('v', M(1697), 33.3, 41.8, 1.0, 'pan', '', '', (0.26, 0.68)),      # letupan -> depang tangan
+    ('v', M(1697), 61.3, 65.3, 1.0, 'pan', '', '', (0.30, 0.74)),      # bunga api -> siluet
 ]
-XF = ['fade', 'fade', 'smoothleft', 'fade', 'dissolve', 'fade', 'smoothright', 'fade', 'fade', 'circleopen', 'fadeblack', 'fade', 'fadewhite', 'fade', 'fadewhite']
+XF = ['fade', 'smoothleft', 'fade', 'dissolve', 'fade', 'smoothright', 'fade', 'fade', 'circleopen', 'fadeblack', 'fade', 'fadewhite', 'fade']
 os.makedirs(TMP, exist_ok=True); os.makedirs('final', exist_ok=True)
 ENC = ['-c:v', 'libx264', '-crf', '15', '-preset', 'medium', '-g', '30', '-pix_fmt', 'yuv420p']
 
@@ -37,6 +38,7 @@ def run(c):
 def dur(p): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p]))
 
 def zexpr(move, n):
+    if move == 'soft': return f"1+0.025*on/{n}"   # tight framing (welcome sign): barely any zoom so no words are cut
     return f"1+0.08*on/{n}" if move == 'zin' else f"1.08-0.08*on/{n}"
 
 parts, ds = [], []
@@ -49,17 +51,22 @@ for i, s in enumerate(SEGS):
         zp = f"zoompan=z='{zexpr(move, n)}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:fps=30"
         if w > h:   # landscape photo fills the frame
             vf = f"[0:v]scale=3840:2160:force_original_aspect_ratio=increase,crop=3840:2160,{zp}:s=1920x1080[v]"
-        else:       # portrait: centre column on a blurred copy
-            vf = ("[0:v]split[a][b];[a]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,gblur=sigma=45,eq=brightness=-0.05:saturation=0.9[bg];"
-                  f"[b]scale=1216:2160:force_original_aspect_ratio=increase,crop=1216:2160,{zp}:s=608x1080[fg];[bg][fg]overlay=(W-w)/2:0[v]")
+        else:       # portrait: fill the 16:9 frame, window centred at cy (keeps faces / hands in view)
+            sh = int(3840 * h / w); y = max(0, min(sh - 2160, int(s[8] * sh - 1080)))
+            vf = f"[0:v]scale=3840:-2,crop=3840:2160:0:{y},{zp}:s=1920x1080[v]"
         run(['-loop', '1', '-i', src, '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', str(d), '-filter_complex', vf,
              '-map', '[v]', '-map', '1:a'] + ENC + ['-c:a', 'pcm_s16le', p])
     else:
         a, b, sp = s[2], s[3], s[4]; d = (b - a) / sp
-        z = f"scale=w='608*(1+0.08*t/{d:.2f})':h='1080*(1+0.08*t/{d:.2f})':eval=frame,crop=608:1080" if move == 'zin' else \
-            f"scale=w='608*(1.08-0.08*t/{d:.2f})':h='1080*(1.08-0.08*t/{d:.2f})':eval=frame,crop=608:1080"
-        vf = (f"[0:v]setpts=PTS/{sp},fps=30,split[a][b];[a]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,gblur=sigma=45,eq=brightness=-0.05:saturation=0.9[bg];"
-              f"[b]scale=608:1080,{z},setsar=1[fg];[bg][fg]overlay=(W-w)/2:0[v]")
+        fr = s[8]
+        if move == 'pan':   # tilt from y0 to y1 over the clip (sky -> couple)
+            y0, y1 = fr
+            vf = (f"[0:v]setpts=PTS/{sp},fps=30,scale=1920:-2,"
+                  f"crop=1920:1080:0:'max(0,min(ih-1080,({y0}+({y1}-{y0})*(1-cos(PI*min(t/({d:.2f}*0.5),1)))/2)*ih-540))',setsar=1[v]")
+        else:               # fill 16:9 at framing fr with a slow zoom
+            k0, k1 = (1.0, 1.08) if move == 'zin' else (1.08, 1.0)
+            vf = (f"[0:v]setpts=PTS/{sp},fps=30,scale=w='trunc(1920*({k0}+({k1}-{k0})*t/{d:.2f})/2)*2':h=-2:eval=frame,"
+                  f"crop=1920:1080:(iw-1920)/2:'max(0,min(ih-1080,{fr}*ih-540))',setsar=1[v]")
         at = 'anull' if sp == 1.0 else f'atempo={sp}'
         run(['-ss', str(a), '-t', str(b - a), '-i', src, '-filter_complex', vf + f";[0:a]{at},aresample=48000[a]", '-map', '[v]', '-map', '[a]'] + ENC + ['-c:a', 'pcm_s16le', p])
     parts.append(p); ds.append(dur(p))
@@ -105,7 +112,7 @@ dt = []   # pengguna (Wedding1): tak perlu tulisan, cukup gambar & video
 if False: fc.append(f"movie=build/wedding1/sides.png,format=rgba[sides];{prev}[sides]overlay=0:0:format=auto[sh]")   # soft dark sides so the titles read
 fc.append(f"{prev}fade=t=in:d=1.0,fade=t=out:st={total - 1.2:.2f}:d=1.2[vout]")
 # audio: akad segment's own sound (others are silent/near-silent and muted), placed at its start
-ai = 3
+ai = 2
 fc.append(f"[{ai}:a]volume=1.6,afade=t=in:d=0.4,afade=t=out:st={ds[ai] - 0.6:.2f}:d=0.6,adelay={int(starts[ai] * 1000)}|{int(starts[ai] * 1000)},apad[akad]")
 json.dump({'starts': starts, 'ds': ds, 'total': total, 'akad': [starts[ai], starts[ai] + ds[ai]]}, open('build/wedding1/marks.json', 'w'))
 run(inputs + ['-filter_complex', ';'.join(fc), '-map', '[vout]', '-map', '[akad]', '-t', f'{total:.3f}'] + ENC + ['-c:a', 'pcm_s16le', 'build/wedding1/video_akad.mov'])
