@@ -57,15 +57,14 @@ SVG = f'''
   <g id="am-head">
    <circle cx="-103" cy="10" r="22" fill="{SKIN_A}"/><circle cx="103" cy="10" r="22" fill="{SKIN_A}"/>
    <ellipse cx="0" cy="0" rx="104" ry="114" fill="{SKIN_A}"/>
-   <path d="M-104,-40 Q-104,-130 0,-130 Q104,-130 104,-40 Q0,-60 -104,-40Z" fill="#1b1b1b"/>
-   <path d="M-104,-42 Q0,-62 104,-42" fill="none" stroke="#3a3a3a" stroke-width="6"/>
+   <path d="M-106,10 Q-118,-120 -10,-130 Q90,-136 112,-50 Q114,-10 106,12 Q100,-40 84,-62 Q30,-88 -30,-76 Q-60,-70 -78,-90 Q-96,-50 -96,10Z" fill="#1f1611"/>
+   <path d="M-70,-96 Q-20,-120 40,-112" fill="none" stroke="#3a2a20" stroke-width="6" stroke-linecap="round"/>
    <g id="am-brows" fill="#2a1d16"><rect x="-68" y="-40" width="44" height="12" rx="6"/><rect x="24" y="-40" width="44" height="12" rx="6"/></g>
    <g id="am-eyes"><ellipse cx="-42" cy="-8" rx="16" ry="18" fill="#fff"/><ellipse cx="42" cy="-8" rx="16" ry="18" fill="#fff"/>
     <circle cx="-40" cy="-5" r="9" fill="#2a1a10"/><circle cx="44" cy="-5" r="9" fill="#2a1a10"/>
     <circle cx="-37" cy="-9" r="3" fill="#fff"/><circle cx="47" cy="-9" r="3" fill="#fff"/></g>
    <g id="am-lids" fill="{SKIN_A}"><rect class="lid" x="-60" y="-28" width="36" height="40"/><rect class="lid" x="24" y="-28" width="36" height="40"/></g>
    <path d="M0,0 Q-14,34 -4,42 Q6,46 12,40" fill="none" stroke="#c48d63" stroke-width="5" stroke-linecap="round"/>
-   <path d="M-44,62 Q0,48 44,62 Q0,58 -44,62Z" fill="#2a1d16" stroke="#2a1d16" stroke-width="9" stroke-linejoin="round"/>
    <path id="am-mclosed" d="M-26,80 Q0,96 26,80" fill="none" stroke="#5a2318" stroke-width="7" stroke-linecap="round"/>
    <g id="am-mopen" opacity="0"><ellipse cx="0" cy="84" rx="26" ry="18" fill="#5a1a1a"/><ellipse cx="0" cy="94" rx="14" ry="7" fill="#e26d6d"/></g>
    <g id="am-mO" opacity="0"><ellipse cx="0" cy="86" rx="15" ry="20" fill="#5a1a1a"/></g>
