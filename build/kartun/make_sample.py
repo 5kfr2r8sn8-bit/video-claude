@@ -17,7 +17,7 @@ LINES = [(0.35, 2.35, 'r', 'Abang, tahun ni kita *simpan emas* nak?'),
 # camera: (t, x, y, scale)  screen = scale*p + (x, y); clamp so the scene always fills the frame
 CAM = [(0.0, 0, 0, 1.0), (2.55, -594, -330, 1.55), (4.65, 0, -330, 1.55), (7.35, 0, 0, 1.0)]
 
-SKIN_R, SKIN_A = '#f1c7a1', '#c98b5c'
+SKIN_R, SKIN_A = '#f1c7a1', '#ebbd94'
 SVG = f'''
 <svg id="scene" viewBox="0 0 1080 1920" width="1080" height="1920">
  <defs>
@@ -57,8 +57,6 @@ SVG = f'''
   <g id="am-head">
    <circle cx="-103" cy="10" r="22" fill="{SKIN_A}"/><circle cx="103" cy="10" r="22" fill="{SKIN_A}"/>
    <ellipse cx="0" cy="0" rx="104" ry="114" fill="{SKIN_A}"/>
-   <path d="M-100,10 Q-98,95 -50,120 Q0,140 50,120 Q98,95 100,10 Q92,80 52,96 Q0,112 -52,96 Q-92,80 -100,10Z" fill="#2a1d16"/>
-   <path d="M-30,104 Q0,150 30,104 Q0,118 -30,104Z" fill="#2a1d16"/>
    <path d="M-104,-40 Q-104,-130 0,-130 Q104,-130 104,-40 Q0,-60 -104,-40Z" fill="#1b1b1b"/>
    <path d="M-104,-42 Q0,-62 104,-42" fill="none" stroke="#3a3a3a" stroke-width="6"/>
    <g id="am-brows" fill="#2a1d16"><rect x="-68" y="-40" width="44" height="12" rx="6"/><rect x="24" y="-40" width="44" height="12" rx="6"/></g>
@@ -66,7 +64,7 @@ SVG = f'''
     <circle cx="-40" cy="-5" r="9" fill="#2a1a10"/><circle cx="44" cy="-5" r="9" fill="#2a1a10"/>
     <circle cx="-37" cy="-9" r="3" fill="#fff"/><circle cx="47" cy="-9" r="3" fill="#fff"/></g>
    <g id="am-lids" fill="{SKIN_A}"><rect class="lid" x="-60" y="-28" width="36" height="40"/><rect class="lid" x="24" y="-28" width="36" height="40"/></g>
-   <path d="M0,0 Q-14,34 -4,42 Q6,46 12,40" fill="none" stroke="#9a6440" stroke-width="5" stroke-linecap="round"/>
+   <path d="M0,0 Q-14,34 -4,42 Q6,46 12,40" fill="none" stroke="#c48d63" stroke-width="5" stroke-linecap="round"/>
    <path d="M-44,62 Q0,48 44,62 Q0,58 -44,62Z" fill="#2a1d16" stroke="#2a1d16" stroke-width="9" stroke-linejoin="round"/>
    <path id="am-mclosed" d="M-26,80 Q0,96 26,80" fill="none" stroke="#5a2318" stroke-width="7" stroke-linecap="round"/>
    <g id="am-mopen" opacity="0"><ellipse cx="0" cy="84" rx="26" ry="18" fill="#5a1a1a"/><ellipse cx="0" cy="94" rx="14" ry="7" fill="#e26d6d"/></g>
