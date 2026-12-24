@@ -28,6 +28,7 @@ SVG = f'''
    <g fill="#efe6cc"><circle cx="45" cy="45" r="6"/><circle cx="45" cy="0" r="4"/><circle cx="0" cy="45" r="4"/><circle cx="90" cy="45" r="4"/><circle cx="45" cy="90" r="4"/></g>
   </pattern>
   <clipPath id="faceclip"><ellipse cx="0" cy="8" rx="86" ry="102"/></clipPath>
+  <clipPath id="amface"><ellipse cx="0" cy="0" rx="103" ry="113"/></clipPath>
  </defs>
  <rect width="1080" height="1920" fill="url(#sky)"/>
  <circle cx="900" cy="560" r="70" fill="#fff3b0"/><circle cx="900" cy="560" r="100" fill="#fff3b0" opacity=".35"/>
@@ -56,9 +57,14 @@ SVG = f'''
   <path d="M-60,140 L0,215 L60,140" fill="none" stroke="#155257" stroke-width="12" stroke-linejoin="round"/>
   <g id="am-head">
    <circle cx="-103" cy="10" r="22" fill="{SKIN_A}"/><circle cx="103" cy="10" r="22" fill="{SKIN_A}"/>
+   <ellipse cx="0" cy="-42" rx="113" ry="128" fill="#1f1611"/>
    <ellipse cx="0" cy="0" rx="104" ry="114" fill="{SKIN_A}"/>
-   <path d="M-106,10 Q-118,-120 -10,-130 Q90,-136 112,-50 Q114,-10 106,12 Q100,-40 84,-62 Q30,-88 -30,-76 Q-60,-70 -78,-90 Q-96,-50 -96,10Z" fill="#1f1611"/>
-   <path d="M-70,-96 Q-20,-120 40,-112" fill="none" stroke="#3a2a20" stroke-width="6" stroke-linecap="round"/>
+   <path d="M-106,14 Q-124,-100 -60,-150 Q-10,-186 58,-172 Q126,-152 116,-56 Q116,-10 106,14 Q100,-36 88,-62 Q44,-96 -16,-88 Q-60,-84 -82,-100 Q-98,-52 -96,14Z" fill="#1f1611"/>
+   <path d="M-62,-128 Q-10,-168 56,-150 M-40,-108 Q10,-140 70,-122" fill="none" stroke="#3d2c21" stroke-width="7" stroke-linecap="round"/>
+   <g clip-path="url(#amface)">
+   <path d="M-100,20 Q-94,100 -42,122 Q0,136 42,122 Q94,100 100,20 Q86,80 42,96 Q0,108 -42,96 Q-86,80 -100,20Z" fill="#3b2a20" opacity=".45"/>
+   <path d="M-22,108 Q0,150 22,108 Q0,118 -22,108Z" fill="#2a1d16" opacity=".8"/>
+   </g>
    <g id="am-brows" fill="#2a1d16"><rect x="-68" y="-40" width="44" height="12" rx="6"/><rect x="24" y="-40" width="44" height="12" rx="6"/></g>
    <g id="am-eyes"><ellipse cx="-42" cy="-8" rx="16" ry="18" fill="#fff"/><ellipse cx="42" cy="-8" rx="16" ry="18" fill="#fff"/>
     <circle cx="-40" cy="-5" r="9" fill="#2a1a10"/><circle cx="44" cy="-5" r="9" fill="#2a1a10"/>
