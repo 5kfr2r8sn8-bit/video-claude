@@ -95,8 +95,8 @@ SVG = f'''
    <g id="rb-lids" fill="{SKIN_R}"><rect class="lid" x="-62" y="-46" width="48" height="36"/><rect class="lid" x="14" y="-46" width="48" height="36"/></g>
    
    <ellipse cx="0" cy="8" rx="94" ry="110" fill="none" stroke="#e7a3b6" stroke-width="24"/>
-   <g id="rb-niqab"><path d="M-104,-8 C-40,-16 40,-16 104,-8 C112,80 120,170 126,250 Q0,290 -126,250 C-120,170 -112,80 -104,-8Z" fill="#26262f"/>
-    <path d="M-52,40 Q-46,150 -64,255 M52,40 Q46,150 64,255 M0,30 L0,272" fill="none" stroke="#3a3a46" stroke-width="5" stroke-linecap="round"/></g>
+   <g id="rb-niqab"><path d="M-96,-4 C-40,-14 40,-14 96,-4 L104,150 Q0,238 -104,150Z" fill="#26262f"/>
+    <path d="M-50,40 Q-40,120 -58,180 M50,40 Q40,120 58,180 M0,30 L0,200" fill="none" stroke="#3a3a46" stroke-width="5" stroke-linecap="round"/></g>
    <circle cx="78" cy="-62" r="8" fill="#f4d35e"/>
   </g>
  </g></g>
