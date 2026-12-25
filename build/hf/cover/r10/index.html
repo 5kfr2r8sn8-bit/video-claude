@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Mont"; src: url("assets/Montserrat.ttf"); font-weight: 100 900; }
+@font-face { font-family: "Play"; src: url("assets/PlayfairDisplay.ttf"); font-weight: 400 900; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html,body { width:1080px; height:1920px; overflow:hidden; background:#000; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"Mont"; }
+#bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+#shade { position:absolute; left:0; right:0; bottom:0; height:900px; background:linear-gradient(180deg, rgba(14,10,5,0) 0%, rgba(14,10,5,.78) 38%, rgba(14,10,5,.94) 100%); }
+#topshade { position:absolute; left:0; right:0; top:0; height:520px; background:linear-gradient(180deg, rgba(14,10,5,.55), rgba(14,10,5,0)); }
+#tag { position:absolute; top:300px; left:50%; transform:translateX(-50%); font-weight:900; font-size:40px; letter-spacing:.2em; color:#2a1600;
+  padding:16px 38px; border-radius:60px; background:linear-gradient(180deg,#FFE7A0,#F2C14E 60%,#D49B2A); box-shadow:0 10px 30px rgba(0,0,0,.35); white-space:nowrap; }
+#title { position:absolute; left:110px; right:110px; top:1195px; text-align:center; }
+#title .k { font-weight:800; font-size:44px; letter-spacing:.3em; color:#E7B958; }
+#title .big { font-family:"Play"; font-weight:900; font-size:132px; line-height:1.0; margin-top:10px;
+  background:linear-gradient(180deg,#FFF2C4,#F2C14E 55%,#C98E22); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 6px 18px rgba(0,0,0,.5)); }
+#title .sub { font-family:"Play"; font-weight:800; font-size:70px; color:#fff; margin-top:12px; }
+#line { width:220px; height:6px; margin:20px auto 0; border-radius:3px; background:linear-gradient(90deg,transparent,#F2C14E,transparent); }
+</style></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920">
+<img id="bg" src="assets/r10_2.5.jpg"/>
+<div id="topshade"></div><div id="shade"></div>
+<div id="tag">HAJI PAKEJ</div>
+<div id="title"><div class="k">SASARAN</div><div class="big">200 GRAM<br>EMAS</div><div class="sub">untuk haji pakej 🕋</div><div id="line"></div></div>
+</div>
+<script>window.__timelines = window.__timelines || {}; const tl = gsap.timeline({paused:true}); tl.set({}, {}, 1); window.__timelines["main"] = tl;</script>
+</body></html>
