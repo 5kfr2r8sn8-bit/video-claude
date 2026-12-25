@@ -174,8 +174,8 @@ def build(spec, out):
              align-items: center; justify-content: center; padding: 120px 70px; text-align: center; }}
       .ilt {{ font-family: "Play", serif; font-weight: 800; font-size: 104px; line-height: 1.1; color: #fff; }}
       .iln {{ position: absolute; left: 0; right: 0; bottom: 110px; font-size: 44px; font-style: italic; color: #e9dcc0; opacity: 0; }}
-      .ibars {{ display: flex; align-items: flex-end; justify-content: center; gap: 90px; height: 1180px; margin-top: 40px; }}
-      .ib {{ display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: 330px; }}
+      .ibars {{ display: flex; align-items: flex-end; justify-content: center; gap: 60px; height: 1180px; margin-top: 40px; padding: 0 50px; box-sizing: border-box; width: 100%; }}
+      .ib {{ display: flex; flex-direction: column; align-items: center; justify-content: flex-end; flex: 0 1 270px; min-width: 0; }}
       .ibb {{ width: 100%; border-radius: 26px 26px 0 0; transform-origin: 50% 100%; background: linear-gradient(180deg, #FFE7A0, #F2C14E 55%, #C98E22);
              box-shadow: 0 0 60px rgba(242,193,78,.35); }}
       .ibv {{ font-size: 76px; font-weight: 900; color: #F2C14E; margin-bottom: 22px; white-space: nowrap; }}

@@ -1,0 +1,272 @@
+{
+ "video": "assets/cut.mp4",
+ "duration": 78.8,
+ "split_at": 4.25,
+ "focus_y": 30,
+ "total": 7,
+ "bg": "white",
+ "music_db": null,
+ "sfx_gain_db": -4,
+ "hook": {
+  "label": "PERSEDIAAN HAJI",
+  "title": "Nak pergi haji tapi *asyik tertangguh*?"
+ },
+ "captions": {
+  "words": "words.json",
+  "early": [
+   {
+    "until": 4.3,
+    "top": 1190
+   }
+  ],
+  "keys": [
+   "haji",
+   "50 gram",
+   "emas",
+   "persediaan awal",
+   "Public Gold",
+   "HAJI",
+   "sekarang",
+   "jaminan",
+   "sasaran",
+   "tertangguh"
+  ]
+ },
+ "broll": [
+  {
+   "t": [
+    18.0,
+    23.6
+   ],
+   "img": "assets/emas50g.jpg",
+   "fit": "contain"
+  },
+  {
+   "t": [
+    25.9,
+    32.85
+   ],
+   "illus": {
+    "kind": "bars",
+    "title": "Sikit-sikit *jadi bukit*",
+    "bars": [
+     [
+      "Mula",
+      12,
+      "10g"
+     ],
+     [
+      "Terus",
+      30,
+      "30g"
+     ],
+     [
+      "Sasaran",
+      50,
+      "50g"
+     ]
+    ],
+    "note": "Contoh ilustrasi sahaja"
+   }
+  },
+  {
+   "t": [
+    41.0,
+    47.0
+   ],
+   "illus": {
+    "kind": "icon",
+    "icon": "shield",
+    "title": "Semak *dahulu*"
+   }
+  },
+  {
+   "t": [
+    60.7,
+    63.45
+   ],
+   "img": "assets/kaabah.jpg",
+   "pos": "50% 45%"
+  }
+ ],
+ "sections": [
+  {
+   "t": [
+    4.25,
+    15.75
+   ],
+   "tag": "REALITI",
+   "n": 1,
+   "title": "Haji = matlamat *besar*",
+   "items": [
+    [
+     "v",
+     "Perlu persediaan awal"
+    ],
+    [
+     "x",
+     "Tunggu \"betul-betul mampu\" → tak mula-mula"
+    ]
+   ],
+   "at": [
+    8.6,
+    11.9
+   ]
+  },
+  {
+   "t": [
+    15.8,
+    23.65
+   ],
+   "tag": "SASARAN",
+   "n": 2,
+   "title": "*50 gram* emas untuk haji",
+   "items": [
+    [
+     "v",
+     "Sasaran simpanan peribadi"
+    ],
+    [
+     "v",
+     "Untuk persediaan haji"
+    ]
+   ],
+   "at": [
+    19.9,
+    21.7
+   ]
+  },
+  {
+   "t": [
+    23.7,
+    32.9
+   ],
+   "tag": "CARA",
+   "n": 3,
+   "title": "Pecahkan *sasaran*",
+   "items": [
+    [
+     "v",
+     "Tak perlu kumpul sekaligus"
+    ],
+    [
+     "v",
+     "Gram kecil ikut kemampuan"
+    ],
+    [
+     "v",
+     "Ikut tempoh yang ditetapkan"
+    ]
+   ],
+   "at": [
+    24.6,
+    27.9,
+    30.1
+   ]
+  },
+  {
+   "t": [
+    32.95,
+    40.6
+   ],
+   "tag": "PUBLIC GOLD",
+   "n": 4,
+   "title": "Belajar melalui *Public Gold*",
+   "items": [
+    [
+     "v",
+     "Pilihan produk emas"
+    ],
+    [
+     "v",
+     "Kaedah simpanan emas"
+    ]
+   ],
+   "at": [
+    36.1,
+    37.2
+   ]
+  },
+  {
+   "t": [
+    40.65,
+    46.95
+   ],
+   "tag": "SEMAK DULU",
+   "n": 5,
+   "title": "Sebelum mula, *semak*",
+   "items": [
+    [
+     "v",
+     "Harga"
+    ],
+    [
+     "v",
+     "Terma & syarat"
+    ]
+   ],
+   "at": [
+    43.1,
+    44.6
+   ]
+  },
+  {
+   "t": [
+    47.0,
+    57.1
+   ],
+   "tag": "INGAT",
+   "n": 6,
+   "title": "Bukan *jaminan*",
+   "items": [
+    [
+     "x",
+     "Simpanan emas tak jamin kos haji cukup"
+    ],
+    [
+     "",
+     "Harga emas & kos perjalanan boleh berubah"
+    ]
+   ],
+   "at": [
+    49.1,
+    52.2
+   ]
+  },
+  {
+   "t": [
+    57.15,
+    63.45
+   ],
+   "tag": "MULA SEKARANG",
+   "n": 7,
+   "title": "Mula merancang *dari sekarang*",
+   "items": [
+    [
+     "",
+     "Semoga Allah menjemput kita menjadi tetamu-Nya 🤲"
+    ]
+   ],
+   "at": [
+    60.8
+   ]
+  },
+  {
+   "t": [
+    63.5,
+    78.8
+   ],
+   "cta": true,
+   "logo": "assets/public_gold_logo.png",
+   "title": "Nak mula kumpul *50 gram*?",
+   "pills": [
+    "💬 Mesej HAJI",
+    "Saya bantu rancang sasaran"
+   ],
+   "at": [
+    72.4,
+    74.1
+   ]
+  }
+ ]
+}
