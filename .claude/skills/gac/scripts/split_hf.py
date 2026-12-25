@@ -35,7 +35,8 @@ def phrases(words, maxc=28, gap=0.3):
         p = out[k]
         if len(out) > 1 and len(p) == 1 and p[0]['e'] - p[0]['s'] < 0.5:
             w0 = p[0]; gp = w0['s'] - out[k - 1][-1]['e'] if k > 0 else 9; gn = out[k + 1][0]['s'] - w0['e'] if k + 1 < len(out) else 9
-            to_prev = k > 0 and (w0['w'][-1:] in '.?!' or (w0['w'][-1:] != ',' and gp <= gn) or k + 1 == len(out))
+            starts = w0['w'][:1].isupper() and w0['w'].strip(',.?') not in ('Public', 'Gold', 'GAP', 'HAJI')   # a new sentence's first word goes forward
+            to_prev = k > 0 and (w0['w'][-1:] in '.?!' or (w0['w'][-1:] != ',' and not starts and gp <= gn) or k + 1 == len(out))
             if to_prev: out[k - 1] += p
             elif k + 1 < len(out): out[k + 1] = p + out[k + 1]
             else: k += 1; continue
