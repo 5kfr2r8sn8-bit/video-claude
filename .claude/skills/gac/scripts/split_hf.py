@@ -30,6 +30,17 @@ def phrases(words, maxc=28, gap=0.3):
         new_sent = nxt is not None and nxt['w'][:1].isupper() and nxt['w'].strip(',.?') not in ('Public', 'Gold', 'GAP', 'Tuan', 'Haji', 'Mohd', 'Zulkifli', 'Shafie')
         if nxt is None or w['w'][-1:] in ',.?!' or nxt['s'] - w['e'] > gap or n > maxc or new_sent:
             out.append(cur); cur = []
+    k = 0   # no flashing one-word leftovers (< 0.5 s): "haji?" joins the sentence before it, "Ingat," the one after, else the nearer one
+    while k < len(out):
+        p = out[k]
+        if len(out) > 1 and len(p) == 1 and p[0]['e'] - p[0]['s'] < 0.5:
+            w0 = p[0]; gp = w0['s'] - out[k - 1][-1]['e'] if k > 0 else 9; gn = out[k + 1][0]['s'] - w0['e'] if k + 1 < len(out) else 9
+            to_prev = k > 0 and (w0['w'][-1:] in '.?!' or (w0['w'][-1:] != ',' and gp <= gn) or k + 1 == len(out))
+            if to_prev: out[k - 1] += p
+            elif k + 1 < len(out): out[k + 1] = p + out[k + 1]
+            else: k += 1; continue
+            del out[k]; continue
+        k += 1
     res = []
     for k, p in enumerate(out):
         a = p[0]['s']; b = out[k + 1][0]['s'] if k + 1 < len(out) else p[-1]['e'] + 0.4
