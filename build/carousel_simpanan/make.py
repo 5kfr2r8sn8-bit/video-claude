@@ -45,38 +45,37 @@ def page(inner, pill=True):
 def ul(items, bold=False): return f'<ul class="{"b" if bold else ""}">' + ''.join(f'<li>{i}</li>' for i in items) + '</ul>'
 
 S = []
+N = lambda t: f'<span style="font-weight:400">{t}</span>'
 S.append(page("""<div class="ph" style="background-image:url(../assets/ruby_emas.jpg);background-size:118% auto;background-position:38% 24%"></div><div class="fade"></div>
-<div class="cov"><div class="bar"><h1>SIMPANAN WAJIB<br>SETIAP BULAN<br><em>MULAKAN 2027!</em></h1></div>
+<div class="cov"><div class="bar"><h1>SIMPANAN WAJIB<br>SETIAP BULAN<br><em>BERMULA 2027!</em></h1></div>
 <div class="line"></div><div class="row"><span>FORMULA 50/30/20</span><span>SWIPE KIRI &gt;</span></div></div>""", pill=False))
 S.append(page('<div class="body"><h1>Formula 50/30/20</h1><p>Setiap kali dapat gaji, terus bahagikan:</p>'
   + ul(['50% Keperluan', '30% Kehendak', '20% Simpanan'], True)
   + '<div class="red">Contoh gaji RM2,500:</div>' + ul(['Keperluan: RM1,250', 'Kehendak: RM750', 'Simpanan: RM500'])
   + '<p>Simpanan ni pula dibahagi kepada 3 bahagian.</p></div>'))
-S.append(page('<div class="body"><h1>Bayar Diri Sendiri Dulu</h1><p>Dapat gaji, terus asingkan 20% sebelum belanja yang lain.</p>'
-  + '<p>RM500 dipecah kepada 3:</p>' + ul(['RM200 Dana Kecemasan', 'RM150 Sinking Fund', 'RM150 Simpanan Jangka Panjang'], True)
+S.append(page('<div class="body"><h1>Bayar Diri Sendiri Dulu</h1><p>Dapat gaji, terus asingkan 20% sebelum bayar orang lain.</p>'
+  + '<p>RM500 dipecah kepada 3:</p>' + ul(['RM200 Dana Kecemasan ' + N('(myASNB)'), 'RM150 Sinking Fund ' + N('(Bank Islam / MAE)'), 'RM150 Jangka Panjang ' + N('(Public Gold)')], True)
   + '<p>Setiap ringgit ada tugas sendiri.</p></div>'))
-S.append(page('<div class="body"><h1>1. Dana Kecemasan</h1><h2>Simpan di: akaun simpanan yang mudah dikeluarkan</h2>'
+S.append(page('<div class="body"><h1>1. Dana Kecemasan</h1><h2>Simpan di: myASNB</h2>'
   + '<p>Untuk perkara yang tak dijangka akan berlaku.</p><p style="margin-bottom:4px">Contoh:</p>'
-  + ul(['Rawatan klinik', 'Kereta rosak', 'Hilang punca pendapatan']) + '</div>'))
-S.append(page('<div class="body"><h1>2. Sinking Fund</h1><h2>Simpan di: akaun berasingan (bukan akaun gaji)</h2>'
+  + ul(['Rawatan klinik', 'Kereta rosak', 'Diberhentikan kerja']) + '</div>'))
+S.append(page('<div class="body"><h1>2. Sinking Fund</h1><h2>Simpan di: Bank Islam / MAE</h2>'
   + '<p>Simpanan jangka pendek untuk perkara yang kita tahu pasti akan berlaku.</p><p style="margin-bottom:4px">Contoh:</p>'
-  + ul(['Roadtax kereta', 'Persiapan raya', 'Yuran sekolah anak']) + '</div>'))
-S.append(page('<div class="body"><h1>3. Simpanan Jangka Panjang</h1><h2>Simpan di: emas (Public Gold)</h2>'
+  + ul(['Roadtax kereta', 'Hari perayaan', 'Melancong']) + '</div>'))
+S.append(page('<div class="body"><h1>3. Simpanan Jangka Panjang</h1><h2>Simpan di: Public Gold / Tabung Haji</h2>'
   + '<p>Untuk matlamat 2 hingga 3 tahun ke atas.</p><p style="margin-bottom:4px">Contoh:</p>'
   + ul(['Kahwin', 'Umrah / Haji', 'Rumah']) + '</div>'))
-S.append(page('<div class="body"><h1>Duit vs Emas</h1><p class="b" style="font-weight:800">Jangka pendek: simpan duit.<br>Jangka panjang: pertimbangkan emas.</p>'
-  + ul(['Duit tunai: mudah guna bila perlu', 'Emas: simpanan dalam bentuk aset fizikal'])
-  + '<p>Duit yang tak dirancang memang takkan membesar.</p>'
-  + '<div class="note">Harga emas boleh turun naik. Prestasi lalu bukan jaminan masa depan.</div></div>'))
-S.append(page('<div class="body"><h1>Mula Selagi Mampu</h1><p>Selagi masih ada rezeki gaji, manfaatkan masa, tenaga dan duit yang ada untuk persiapan hari tua.</p>'
-  + '<p class="b" style="font-weight:800">Pilih dengan bijak.</p><p class="b" style="font-weight:800">Susah sekarang, atau susah kemudian?</p></div>'))
-S.append(page('<div class="body"><h1>Pesan Pengasas Public Gold</h1><span class="gold"></span>'
-  + '<p>"Untuk selamatkan keluarga, beli emas.</p><p>Untuk bantu negara, simpan emas.</p><p>Untuk ikut agama, guna emas."</p>'
-  + '<p style="font-size:31px;color:#555">Dato\' Seri Louis Ng, Pengasas Public Gold</p>'
-  + '<p class="b" style="font-weight:800;margin-top:14px">Mula asingkan simpanan bulan ini.</p></div>'))
+S.append(page('<div class="body"><h1>Duit vs Emas</h1><p style="font-weight:800">Jangka pendek: simpan duit.<br>Jangka panjang: simpan emas.</p>'
+  + ul(['ASB: dividen sekitar 5-6% setahun', 'Emas: purata kenaikan sekitar 8-10% setahun'])
+  + '<p>Prestasi lepas bukan jaminan. Tapi duit yang tak dirancang memang takkan membesar.</p></div>'))
+S.append(page('<div class="body"><h1>Muda Hanya Sekali</h1><p>Sementara masih muda dan bujang, manfaatkan masa, tenaga dan duit yang ada untuk bina kekayaan di hari tua.</p>'
+  + '<p style="font-weight:800">Choose wisely.</p><p style="font-weight:800">Susah sekarang, atau susah kemudian?</p></div>'))
+S.append(page('<div class="body"><h1>Pesan Mentor Saya</h1>'
+  + '<p>\u201cMiskin di usia muda adalah pengalaman.</p><p>Tetapi miskin di usia tua adalah penjara kehidupan.\u201d</p>'
+  + '<p style="font-weight:800">Mula asingkan simpanan bulan ini.</p></div>'))
 S.append(page("""<div class="ph" style="background-image:url(../assets/ruby_dinding.jpg);background-size:1300px auto;background-repeat:no-repeat;background-position:right top;background-color:#6e0c16;height:860px"></div>
 <div class="fade" style="background:linear-gradient(180deg,rgba(110,12,22,0) 0,rgba(110,12,22,0) 560px,#6e0c16 740px,#6e0c16 100%)"></div>
-<div class="end"><p><b>Setiap post di sini</b> untuk bantu anda urus duit dan mula simpan emas.</p>
+<div class="end"><p><b>Setiap post di sini</b> untuk upgrade cara anda urus duit dan bina aset.</p>
 <p>Follow <span class="y">Ustazah Ruby &amp; Cik Wan | PG</span> untuk ilmu emas &amp; kewangan.</p>
 <p class="y">Ustazah Ruby | Public Gold PG01862577</p>
 <div class="pen">Penafian: Perkongsian ini untuk tujuan pendidikan sahaja dan bukan nasihat kewangan. Sesuaikan dengan situasi kewangan anda sendiri.</div></div>""", pill=False))
