@@ -1,0 +1,280 @@
+{
+ "video": "assets/cut.mp4",
+ "duration": 60.7,
+ "split_at": 4.95,
+ "focus_y": 30,
+ "total": 7,
+ "bg": "white",
+ "music_db": null,
+ "sfx_gain_db": -4,
+ "hook": {
+  "label": "HAJI PAKEJ",
+  "title": "Sasaran *200 gram emas* untuk haji pakej"
+ },
+ "captions": {
+  "words": "words.json",
+  "early": [
+   {
+    "until": 4.95,
+    "top": 1190
+   }
+  ],
+  "keys": [
+   "haji",
+   "200 gram",
+   "emas",
+   "pakej",
+   "kewangan",
+   "PAKEJ",
+   "jaminan",
+   "sasaran",
+   "berlesen",
+   "lebih awal"
+  ]
+ },
+ "broll": [
+  {
+   "t": [
+    11.407,
+    15.37
+   ],
+   "img": "assets/emas2x100g.jpg",
+   "fit": "contain"
+  },
+  {
+   "t": [
+    16.916,
+    22.018
+   ],
+   "illus": {
+    "kind": "bars",
+    "title": "Sikit-sikit *jadi bukit*",
+    "bars": [
+     [
+      "Mula",
+      25,
+      "50g"
+     ],
+     [
+      "Terus",
+      50,
+      "100g"
+     ],
+     [
+      "Sasaran",
+      100,
+      "200g"
+     ]
+    ],
+    "note": "Contoh ilustrasi sahaja"
+   }
+  },
+  {
+   "t": [
+    23.057,
+    29.51
+   ],
+   "illus": {
+    "kind": "icon",
+    "icon": "shield",
+    "title": "Semak *kos terkini*"
+   }
+  },
+  {
+   "t": [
+    29.73,
+    36.554
+   ],
+   "img": "assets/emas250g.jpg",
+   "fit": "contain"
+  },
+  {
+   "t": [
+    47.55,
+    51.37
+   ],
+   "img": "assets/kaabah.jpg",
+   "pos": "50% 45%"
+  }
+ ],
+ "sections": [
+  {
+   "t": [
+    4.95,
+    10.55
+   ],
+   "tag": "REALITI",
+   "n": 1,
+   "title": "Rancang *kewangan* juga",
+   "items": [
+    [
+     "v",
+     "Impian besar perlu persediaan"
+    ],
+    [
+     "v",
+     "Disiplin kewangan tersusun"
+    ]
+   ],
+   "at": [
+    6.61,
+    8.178
+   ]
+  },
+  {
+   "t": [
+    10.55,
+    15.37
+   ],
+   "tag": "SASARAN",
+   "n": 2,
+   "title": "*200 gram* emas",
+   "items": [
+    [
+     "v",
+     "Sasaran aspirasi"
+    ],
+    [
+     "v",
+     "Untuk tabung haji pakej"
+    ]
+   ],
+   "at": [
+    12.833,
+    13.961
+   ]
+  },
+  {
+   "t": [
+    15.37,
+    22.018
+   ],
+   "tag": "CARA",
+   "n": 3,
+   "title": "Pecahkan *sasaran*",
+   "items": [
+    [
+     "v",
+     "Tak perlu kumpul sekaligus"
+    ],
+    [
+     "v",
+     "Tahunan atau bulanan"
+    ],
+    [
+     "v",
+     "Ikut kemampuan sebenar"
+    ]
+   ],
+   "at": [
+    15.37,
+    18.804,
+    20.61
+   ]
+  },
+  {
+   "t": [
+    22.018,
+    29.51
+   ],
+   "tag": "SEMAK KOS",
+   "n": 4,
+   "title": "Semak kos *pakej terkini*",
+   "items": [
+    [
+     "v",
+     "Pengendali haji berlesen"
+    ],
+    [
+     "",
+     "Harga pakej boleh berubah"
+    ]
+   ],
+   "at": [
+    25.02,
+    26.91
+   ]
+  },
+  {
+   "t": [
+    29.51,
+    40.219
+   ],
+   "tag": "FAHAM RISIKO",
+   "n": 5,
+   "title": "Faham *risiko* emas",
+   "items": [
+    [
+     "",
+     "Harga emas turun naik"
+    ],
+    [
+     "",
+     "Beza harga beli & jual"
+    ],
+    [
+     "",
+     "Caj transaksi"
+    ]
+   ],
+   "at": [
+    34.66,
+    37.02,
+    39.494
+   ]
+  },
+  {
+   "t": [
+    40.219,
+    44.44
+   ],
+   "tag": "INGAT",
+   "n": 6,
+   "title": "Bukan *jaminan*",
+   "items": [
+    [
+     "x",
+     "Emas bukan jaminan nilai tertentu"
+    ]
+   ],
+   "at": [
+    41.06
+   ]
+  },
+  {
+   "t": [
+    44.44,
+    51.37
+   ],
+   "tag": "MULA AWAL",
+   "n": 7,
+   "title": "Mula merancang *lebih awal*",
+   "items": [
+    [
+     "v",
+     "Hala tuju kewangan yang jelas"
+    ]
+   ],
+   "at": [
+    49.636
+   ]
+  },
+  {
+   "t": [
+    51.37,
+    60.7
+   ],
+   "cta": true,
+   "logo": "assets/public_gold_logo.png",
+   "title": "Nak saya bantu susun *sasaran*?",
+   "pills": [
+    "💬 DM PAKEJ",
+    "Rancang langkah pertama"
+   ],
+   "at": [
+    57.453,
+    57.957
+   ]
+  }
+ ]
+}
