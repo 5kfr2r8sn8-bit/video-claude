@@ -108,7 +108,7 @@ S = [
 ]
 PAL = {'asal': ('#6f1420', '#c8202f'), 'emas': ('#3b2a1e', '#b8862b'), 'zamrud': ('#0f4d3f', '#c39124'),
        'plum': ('#5a2340', '#cf5f8a'), 'navy': ('#1d2f55', '#c39124')}
-pal = os.environ.get('PAL', 'asal'); HD, AC = PAL[pal]
+pal = os.environ.get('PAL', 'zamrud'); HD, AC = PAL[pal]
 def recolor(h):
     for c in ('#6f1420', '#7a1a26', '#8a1a26'): h = h.replace(c, HD)
     for c in ('#c8202f', '#d1202f'): h = h.replace(c, AC)
