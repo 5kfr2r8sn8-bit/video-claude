@@ -54,10 +54,10 @@ def page(title, blocks, scr='right:-30px;top:-34px', last=False, fs=46):
             const lim=()=>w.getBoundingClientRect().bottom;while(c.getBoundingClientRect().bottom>lim()&&fs>26){fs-=1;document.body.style.setProperty('--fs',fs+'px');}
             document.title='fs='+fs;})();</script></body></html>""")
 
-def photo(title, img, pos='50% 50%', scr='right:0px;top:-40px', size='cover'):
+def photo(title, img, pos='50% 50%', scr='right:0px;top:-40px', size='cover', h=None):
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
             f'<div class="wrap"><h1 style="font-size:92px;margin-bottom:60px">{md(title)}{SCR.format(pos=scr) if scr else ""}</h1>'
-            f'<div class="pol"><div class="img" style="background-image:url(../assets/{img});background-position:{pos};background-size:{size}"></div>{ARR}</div></div>'
+            f'<div class="pol" style="{f"flex:none;height:{h}px" if h else ""}"><div class="img" style="background-image:url(../assets/{img});background-position:{pos};background-size:{size}"></div>{ARR}</div></div>'
             f'<div class="auth">{NAME}</div>{CIRC}</body></html>')
 
 S = [
@@ -69,7 +69,7 @@ S = [
        'Jaga tubuh sebelum tubuh mula menuntut perhatian kita. Selepas umur 30 tahun, otot akan mula melemah dari semasa ke semasa.',
        'Bila dah masuk 70-an, perkara yang nampak mudah hari ini, seperti membuka botol air atau bangun dari kerusi, mungkin tidak lagi semudah sekarang.',
        'Jangan tunggu badan mula lemah baru nak mula jaga kesihatan. **Bina tubuh yang kuat ketika masih muda.**'], scr='left:560px;top:-36px'),
- photo('Bina tubuh yang kuat ketika <em>masih muda.</em>', 'taman.jpg', '50% 60%', scr=None),
+ photo('Bina tubuh yang kuat ketika <em>masih muda.</em>', 'gym.jpg', '58% 50%', scr=None, h=640),
  page('<span class="num">2.</span> Kewangan',
       [['Belajar tentang aliran tunai (cashflow).', 'Faham tentang hutang: hutang baik vs hutang jahat.', 'Belajar tentang pelaburan.',
         'Bina lebih daripada satu sumber pendapatan, ini sangat penting pada zaman ekonomi yang sekarang.', 'Belajar mengurus duit, bukan sekadar cari duit.',
