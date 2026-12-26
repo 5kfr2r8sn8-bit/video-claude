@@ -29,6 +29,9 @@ h1 .num{color:#c8202f}
 .card .arr{position:absolute;right:52px;bottom:26px;width:64px;height:34px}
 .auth{position:absolute;left:84px;bottom:92px;display:flex;align-items:center;gap:22px;font-family:Mont;font-weight:600;font-size:36px;color:#7a1a26}
 .auth:before{content:"";width:110px;height:3px;background:#7a1a26}
+.pol{background:#fdfcf9;padding:26px 26px 96px;border-radius:6px;box-shadow:0 22px 46px rgba(80,50,30,.22),0 2px 6px rgba(80,50,30,.1);transform:rotate(1.4deg);position:relative;align-self:center;width:880px;flex:1;min-height:0;display:flex}
+.pol .img{flex:1;background-size:cover;border-radius:3px}
+.pol .arr{position:absolute;right:46px;bottom:28px;width:72px;height:38px}
 .circ{position:absolute;right:80px;bottom:66px;width:96px;height:96px}
 """
 ARR = '<svg class="arr" viewBox="0 0 64 34"><path d="M2 17 H58 M44 4 L60 17 L44 30" fill="none" stroke="#8a1a26" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -51,6 +54,12 @@ def page(title, blocks, scr='right:-30px;top:-34px', last=False, fs=46):
             const lim=()=>w.getBoundingClientRect().bottom;while(c.getBoundingClientRect().bottom>lim()&&fs>26){fs-=1;document.body.style.setProperty('--fs',fs+'px');}
             document.title='fs='+fs;})();</script></body></html>""")
 
+def photo(title, img, pos='50% 50%', scr='right:0px;top:-40px', size='cover'):
+    return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
+            f'<div class="wrap"><h1 style="font-size:92px;margin-bottom:60px">{md(title)}{SCR.format(pos=scr) if scr else ""}</h1>'
+            f'<div class="pol"><div class="img" style="background-image:url(../assets/{img});background-position:{pos};background-size:{size}"></div>{ARR}</div></div>'
+            f'<div class="auth">{NAME}</div>{CIRC}</body></html>')
+
 S = [
  page('<span style="font-size:118px;line-height:1.0">Tak nak<br>menyesal<br>menjelang <em style="white-space:nowrap">40‑an?</em></span>',
       ['5 perkara yang saya harap seseorang beritahu saya ketika umur 20-an.',
@@ -60,28 +69,33 @@ S = [
        'Jaga tubuh sebelum tubuh mula menuntut perhatian kita. Selepas umur 30 tahun, otot akan mula melemah dari semasa ke semasa.',
        'Bila dah masuk 70-an, perkara yang nampak mudah hari ini, seperti membuka botol air atau bangun dari kerusi, mungkin tidak lagi semudah sekarang.',
        'Jangan tunggu badan mula lemah baru nak mula jaga kesihatan. **Bina tubuh yang kuat ketika masih muda.**'], scr='left:560px;top:-36px'),
+ photo('Bina tubuh yang kuat ketika <em>masih muda.</em>', 'taman.jpg', '50% 60%', scr=None),
  page('<span class="num">2.</span> Kewangan',
       [['Belajar tentang aliran tunai (cashflow).', 'Faham tentang hutang: hutang baik vs hutang jahat.', 'Belajar tentang pelaburan.',
         'Bina lebih daripada satu sumber pendapatan, ini sangat penting pada zaman ekonomi yang sekarang.', 'Belajar mengurus duit, bukan sekadar cari duit.',
         'Fokus bina aset bukannya liabiliti. Contohnya **emas** atau hartanah.'],
        'Sebab kewangan yang baik bukan tentang menjadi kaya semata-mata. **Ia tentang mempunyai kebebasan untuk memilih bagaimana kita mahu menjalani kehidupan.**'], scr='left:610px;top:-36px'),
+ photo('Fokus bina <em>aset</em>, bukannya liabiliti.', 'emas.jpg', '50% 55%', scr=None),
  page('<span class="num">3.</span> Hubungan',
       ['Fokus jaga 2 hubungan: **hubungan dengan Allah & hubungan sesama manusia.**',
        ['Jaga hubungan dengan Allah: ini adalah asas kepada segala-galanya.', 'Luangkan masa berkualiti dengan orang yang penting: keluarga, pasangan dan anak-anak.',
         'Bina networking dengan orang yang boleh meningkatkan kemahiran dan kerjaya kita.',
         'Kelilingi diri dengan kawan yang mendorong kita menjadi versi diri yang lebih baik. Persekitaran kita banyak membentuk tabiat, cara fikir dan masa depan kita.'],
        '**Jadi, pilih circle dengan bijak.**'], scr='left:590px;top:-36px'),
+ photo('Jaga hubungan dengan Allah: <em>asas kepada segala‑galanya.</em>', 'kaabah.jpg', '50% 46%', scr=None),
  page('<span class="num">4.</span> Makanan',
       ['Dulu saya tak berapa faham tentang ‘kesan’ dari apa yang kita makan.',
        'Tak tahu pun sangat tentang ‘cut sugar’, pengambilan protein atau nutrien lain.',
        'Perlahan saya mula belajar supaya lebih mudah saya kawal apa yang masuk dalam badan.',
        'Sebab akhirnya, **apa yang kita makan akan mempengaruhi tenaga, emosi dan kesihatan kita untuk jangka panjang.**'], scr='left:580px;top:-36px', fs=48),
+ photo('Apa yang kita makan mempengaruhi <em>tenaga & emosi.</em>', 'makanan.jpg', '40% 60%', scr=None),
  page('<span class="num">5.</span> Hobi',
       ['Buat sesuatu yang tak semestinya ada kaitan dengan kerja. Membaca, melukis, memasak, berkebun, fotografi, berkuda atau berenang.',
        'Atau apa sahaja yang membuat kita bahagia tanpa perlu sentiasa berfikir, “Benda ni produktif ke tak?”',
        'Tak semua perkara dalam hidup perlu menghasilkan duit atau pencapaian. Ada perkara yang kita lakukan hanya kerana ia membuat kita bahagia.',
        'Kalau susah nak mula, cuba sertai mana-mana kelab yang membawa kepada kebaikan, ajak kawan atau hadir ke acara yang menarik.',
        '**Hidup bukan tentang kerja sahaja.**'], scr='left:420px;top:-36px'),
+ photo('Hidup bukan tentang <em>kerja sahaja.</em>', 'membaca.jpg', '50% 50%', scr=None, size='150%'),
  page('Nampak macam <em>simple</em>, kan?',
       ['Kesihatan. Kewangan. Hubungan. Makanan. Hobi.',
        'Tapi persoalannya... **Adakah kita betul-betul melaburkan masa dan tenaga untuk kelima-lima perkara ini?**',
@@ -92,5 +106,14 @@ S = [
        'Jemput follow **Ustazah Ruby & Cik Wan | PG**',
        '**Ustazah Ruby | Public Gold PG01862577**'], scr='right:-10px;top:-40px', last=True, fs=50),
 ]
-for i, h in enumerate(S): open(f'{D}/html/{i:02d}.html', 'w').write(h)
+PAL = {'asal': ('#6f1420', '#c8202f'), 'emas': ('#3b2a1e', '#b8862b'), 'zamrud': ('#0f4d3f', '#c39124'),
+       'plum': ('#5a2340', '#cf5f8a'), 'navy': ('#1d2f55', '#c39124')}
+pal = os.environ.get('PAL', 'asal'); HD, AC = PAL[pal]
+def recolor(h):
+    for c in ('#6f1420', '#7a1a26', '#8a1a26'): h = h.replace(c, HD)
+    for c in ('#c8202f', '#d1202f'): h = h.replace(c, AC)
+    return h
+only = os.environ.get('ONLY')
+for i, h in enumerate(S):
+    if only is None or str(i) in only.split(','): open(f'{D}/html/{i:02d}.html', 'w').write(recolor(h))
 print(len(S), 'slides')
