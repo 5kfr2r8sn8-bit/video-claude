@@ -6,7 +6,8 @@ T = dict(nama='Pn Cheirley Jiwon', sumber='Testimoni Team G100',
          sub='Baru 3 tahun bekerja, beliau kumpul emas sedikit demi sedikit',
          isi='Walaupun baru tiga tahun bekerja, beliau berjaya mengumpul 20 gram emas hasil menabung sedikit demi sedikit. '
              'Akhirnya, simpanan emas tersebut digunakan untuk membayar deposit kereta impiannya.',
-         ticker=['20 GRAM EMAS', 'DEPOSIT MYVI', '3 TAHUN BEKERJA', 'MENABUNG SEDIKIT DEMI SEDIKIT', 'IMPIAN TERCAPAI'])
+         sub2='Kumpul emas sedikit demi sedikit, dijual RM11,454 untuk deposit Myvi baru.',
+         ticker=['20 GRAM EMAS = RM11,454', 'DEPOSIT MYVI BARU', '3 TAHUN BEKERJA', 'MENABUNG SEDIKIT DEMI SEDIKIT', 'IMPIAN TERCAPAI'])
 
 COIN_CSS = """.coin{width:150px;height:150px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#e9bf4f 40%,#a87a17 100%);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 7px rgba(255,255,255,.25),0 8px 20px rgba(0,0,0,.4)}
 .ci{text-align:center;color:#5a3d00}.ci b{display:block;font:700 54px/1 Osw}.ci span{font:700 16px Mont;letter-spacing:3px}"""
@@ -49,20 +50,22 @@ def tv(t):
 .vis .ar{color:#ffd65a;font:700 110px Osw;text-shadow:0 0 30px rgba(255,214,90,.6)}.vis .car{font-size:190px;filter:drop-shadow(0 10px 25px rgba(0,0,0,.5))}
 .ph{position:absolute;left:130px;right:130px;top:322px;height:350px;background:url(../assets/cheirley.jpg) 60% 38%/cover;border:4px solid #fff;box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .rec{position:absolute;left:18px;top:14px;color:#fff;font:700 22px Osw;letter-spacing:2px;display:flex;gap:8px;align-items:center;text-shadow:0 2px 6px #000}.rec i{width:14px;height:14px;border-radius:50%;background:#ff3b3b}
+.bd{position:absolute;left:24px;bottom:22px;background:linear-gradient(135deg,#ffe58a,#e2b23a 55%,#b9841c);color:#3a2600;padding:10px 22px 8px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.45);transform:rotate(-2deg)}
+.bd span{display:block;font:700 18px Mont;letter-spacing:2px}.bd b{display:block;font:700 64px/1 Osw}
 .lt{position:absolute;left:130px;right:130px;top:690px}
 .tag{display:inline-block;background:#e3141f;color:#fff;font:700 50px Osw;letter-spacing:4px;padding:6px 26px;transform:skewX(-8deg)}
 .hd{background:#fff;color:#0a1f55;font:700 70px/1.05 Osw;text-transform:uppercase;padding:20px 28px;border-left:14px solid #e3141f}.hd em{font-style:normal;color:#e3141f}
 .sb{background:#0a1f55;color:#fff;font:600 30px/1.3 Mont;padding:16px 28px;border-left:14px solid #ffd65a}
-.who{color:#ffd65a;font:700 28px Mont;letter-spacing:2px;margin-top:22px}.kp2{display:inline-block;margin-top:16px;background:#e3141f;color:#fff;font:700 28px Mont;padding:12px 26px;border-radius:40px;box-shadow:0 0 0 3px #fff}.nt{color:#c9d4f2;font:500 17px Mont;margin-top:6px}
+.who{color:#ffd65a;font:700 28px Mont;letter-spacing:2px;margin-top:22px}.kp2{display:inline-block;margin-top:16px;background:#e3141f;color:#fff;font:700 28px Mont;padding:12px 26px;border-radius:40px;box-shadow:0 0 0 3px #fff}.nt{color:#c9d4f2;font:500 15px Mont;margin-top:8px;white-space:nowrap}
 .tk{position:absolute;left:0;right:0;top:1262px;height:70px;background:#ffd65a;display:flex;align-items:center;overflow:hidden}
 .tk b{background:#e3141f;color:#fff;font:700 30px Osw;letter-spacing:2px;height:100%;display:flex;align-items:center;padding:0 22px 0 130px;flex:none}
 .tk span{font:700 28px Osw;color:#0a1f55;white-space:nowrap;padding-left:24px;letter-spacing:1px}
 .br{position:absolute;right:130px;top:254px;color:#fff;font:700 22px Mont;letter-spacing:3px;text-align:right}.br span{display:block;font-size:15px;opacity:.75;margin-top:4px}"""
     body = f"""<div class="ray"></div><div class="grid"></div><div class="live"><b>BERITA TERGEMPAR</b><span><i></i>LIVE</span></div>
 <div class="br">{NAME}<span>PUBLIC GOLD · {PG}</span></div>
-<div class="ph"><div class="rec"><i></i>REC</div></div>
-<div class="lt"><div class="tag">TERKINI</div><div class="hd">{t['tajuk']}</div><div class="sb">{t['sub']}.</div>
-<div class="who">{t['nama'].upper()} · {t['sumber'].upper()}</div><div class="kp2">📖 Kisah penuh di caption 👇</div><div class="nt">Pengalaman individu. Hasil setiap orang berbeza.</div></div>
+<div class="ph"><div class="rec"><i></i>REC</div><div class="bd"><span>20 GRAM EMAS DIJUAL</span><b>RM11,454</b></div></div>
+<div class="lt"><div class="tag">TERKINI</div><div class="hd">{t['tajuk']}</div><div class="sb">{t['sub2']}</div>
+<div class="who">{t['nama'].upper()} · {t['sumber'].upper()}</div><div class="kp2">📖 Kisah penuh di caption 👇</div><div class="nt">Pengalaman individu. Harga emas berubah setiap hari; prestasi lalu bukan jaminan masa depan.</div></div>
 <div class="tk"><b>TERKINI</b><span>{tick}  ◆  {tick}</span></div>"""
     return html(COIN_CSS + css, body, 'tv')
 
