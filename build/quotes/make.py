@@ -76,6 +76,28 @@ font:700 30px Mono;letter-spacing:4px;padding:8px 20px;border-radius:8px;backgro
     return html(css, body, 'resit')
 
 
+def resit_cover():
+    css = """body{background:radial-gradient(circle at 50% 38%,#3d3733,#121010 75%)}
+.r{position:absolute;left:190px;top:170px;width:700px;height:1110px;transform:rotate(-2deg);filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.zt,.zb{display:block;line-height:0}.p{background:#f8f6f0;padding:34px 56px 30px;height:1082px;display:flex;flex-direction:column;font-family:Mono;color:#1d1b19}
+.c{text-align:center}.h1{font-weight:700;font-size:30px;letter-spacing:5px}.sm{font-size:20px;letter-spacing:2px;color:#555}
+.dl{border-top:3px dashed #9a958c;margin:16px 0}.row{display:flex;justify-content:space-between;font-size:23px;letter-spacing:1px;margin:4px 0}
+.row b{font-weight:700}.t{font-weight:700;font-size:64px;line-height:1.12;letter-spacing:-1px}.t .n{font-size:130px;line-height:.9;display:block;color:#c62a2a}
+.hl{color:#c62a2a;text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:9px}.st{font-size:28px;margin-top:14px;color:#444}
+.tot{font-weight:700;font-size:28px}.sw{font:700 26px Mono;letter-spacing:3px;margin-top:6px}
+.stamp{position:absolute;right:70px;top:270px;transform:rotate(10deg);border:5px solid rgba(198,42,42,.8);color:rgba(198,42,42,.85);
+font:700 28px Mono;letter-spacing:4px;padding:8px 18px;border-radius:8px;background:rgba(248,246,240,.92);box-shadow:inset 0 0 0 3px #f8f6f0,inset 0 0 0 6px rgba(198,42,42,.6)}"""
+    rows = ''.join(f'<div class="row"><span>{i + 1:02d} {a.upper()}</span><b>✓</b></div>' for i, (_, a) in enumerate(QUOTES))
+    body = f"""<div class="r"><span class="zt">{zigzag()}</span><div class="p">
+<div class="c h1">★ NOTA KEWANGAN ★</div><div class="c sm" style="margin-top:8px">{NAME} · PUBLIC GOLD</div><div class="c sm">No. {PG}</div>
+<div class="dl"></div><div class="t"><span class="n">5</span>NASIHAT <span class="hl">KEWANGAN</span></div><div class="st">dari tokoh-tokoh dunia</div>
+<div class="dl"></div>{rows}<div class="dl"></div>
+<div class="row tot"><span>JUMLAH</span><span>5 NASIHAT</span></div><div class="row"><span>HARGA</span><b>PERCUMA</b></div>
+<div class="dl"></div><div class="c">{barcode(99)}</div><div class="c sw">SWIPE UNTUK BACA →</div>
+</div><span class="zb">{zigzag(top=False)}</span><div class="stamp">WAJIB BACA</div></div>"""
+    return html(css, body, 'resit_cover')
+
+
 # ---------- B. WANG KERTAS (guilloche) ----------
 def guilloche(cx=540, cy=720):
     p = ''
@@ -201,4 +223,5 @@ if __name__ == '__main__':
         for i in idx:
             q, a = QUOTES[i]
             open(f'{D}/html/{s}_{i:02d}.html', 'w').write(STYLES[s](q, a, i, len(QUOTES)))
+    if os.environ.get('COVER'): open(f'{D}/html/resit_cover.html', 'w').write(resit_cover())
     print(len(styles) * len(idx), 'slides')
