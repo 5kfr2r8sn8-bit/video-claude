@@ -1,0 +1,74 @@
+<!doctype html><html><head><meta charset="utf-8"><title>berita</title><style>
+@font-face{font-family:Osw;src:url(../quotes/assets/oswald-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Mont;src:url(../quotes/assets/Montserrat.ttf);font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#050f2a}
+#bg{position:absolute;inset:-80px;background:url(../quotes/assets/ulrica.jpg) 50% 30%/cover;filter:blur(38px) saturate(.8)}
+#ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,14,40,.78),rgba(6,22,62,.72) 45%,rgba(3,10,30,.92));}
+#gl{position:absolute;width:1400px;height:1400px;left:-160px;top:-300px;background:radial-gradient(circle,rgba(70,140,255,.28),transparent 60%)}
+#vg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 45%,rgba(0,0,0,.55))}
+#sw{position:absolute;top:0;bottom:0;width:500px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.10),transparent);transform:skewX(-18deg)}
+#live{position:absolute;left:120px;top:250px;display:flex;gap:14px;align-items:center;transform-origin:left center}
+#live b{background:#e3141f;color:#fff;font:700 38px Osw;letter-spacing:3px;padding:4px 20px}
+#live span{color:#fff;font:700 32px Osw;letter-spacing:3px;display:flex;align-items:center;gap:10px}
+#dot{width:20px;height:20px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 16px #ff3b3b}
+.br{position:absolute;right:120px;top:252px;color:#fff;font:700 26px Mont;letter-spacing:3px;text-align:right}.br span{display:block;font-size:17px;opacity:.75;margin-top:4px}
+#phw{position:absolute;left:120px;width:840px;top:330px;height:455px;border:5px solid #fff;box-shadow:0 24px 60px rgba(0,0,0,.55);overflow:hidden}
+#ph{position:absolute;inset:0;background:url(../quotes/assets/ulrica.jpg) 50% 30%/cover}
+#rec{position:absolute;left:22px;top:16px;color:#fff;font:700 28px Osw;letter-spacing:2px;display:flex;gap:10px;align-items:center;text-shadow:0 2px 6px #000}
+#rec i{width:18px;height:18px;border-radius:50%;background:#ff3b3b}
+#bd{position:absolute;right:150px;top:620px;background:linear-gradient(135deg,#ffe58a,#e2b23a 55%,#b9841c);color:#3a2600;padding:12px 26px 10px;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.5);transform-origin:right bottom}
+#bd span{display:block;font:700 21px Mont;letter-spacing:2px}#bd b{display:block;font:700 80px/1 Osw}
+#tag{position:absolute;left:120px;top:812px;background:#e3141f;color:#fff;font:700 58px Osw;letter-spacing:4px;padding:4px 30px}
+#hd{position:absolute;left:120px;width:840px;top:888px;background:#fff;color:#0a1f55;font:700 74px/1.04 Osw;text-transform:uppercase;padding:22px 30px;border-left:16px solid #e3141f}
+#hd em{font-style:normal;color:#e3141f}
+#sb{position:absolute;left:120px;width:840px;top:1093px;background:#0a1f55;color:#fff;font:600 34px/1.3 Mont;padding:18px 30px;border-left:16px solid #ffd65a}
+#who{position:absolute;left:120px;top:1228px;color:#ffd65a;font:700 29px Mont;white-space:nowrap;letter-spacing:2px}
+#kp{position:absolute;left:120px;top:1280px;background:#e3141f;color:#fff;font:700 34px Mont;padding:14px 30px;border-radius:44px;box-shadow:0 0 0 4px #fff;transform-origin:left center}
+#nt{position:absolute;left:120px;top:1366px;color:#c9d4f2;font:500 18px Mont}
+#tk{position:absolute;left:0;right:0;top:1404px;height:76px;background:#ffd65a;overflow:hidden}
+#tkt{position:absolute;left:0;top:0;height:76px;display:flex;align-items:center;font:700 32px Osw;color:#0a1f55;white-space:pre;letter-spacing:1px}
+#tkl{position:absolute;left:0;top:0;height:76px;background:#e3141f;color:#fff;font:700 34px Osw;letter-spacing:2px;display:flex;align-items:center;padding:0 24px 0 120px;z-index:2}
+#fl{position:absolute;inset:0;background:#fff;pointer-events:none}
+</style></head><body>
+<div id="bg"></div><div id="ov"></div><div id="gl"></div><div id="vg"></div><div id="sw"></div>
+<div id="live"><b>BERITA TERGEMPAR</b><span><i id="dot"></i>LIVE</span></div>
+<div class="br">USTAZAH RUBY<span>PUBLIC GOLD · PG01862577</span></div>
+<div id="phw"><div id="ph"></div><div id="rec"><i></i>REC</div></div>
+<div id="bd"><span>MULA SIMPAN EMAS</span><b id="rm">SEJAK 2023</b></div>
+<div id="tag">TERKINI</div>
+<div id="hd">Simpanan Emas Jadi <em>Hadiah Kahwin Anak!</em></div>
+<div id="sb">Bukan sekadar gold bar, beliau hadiahkan seutas rantai emas hasil menabung di GAP.</div>
+<div id="who">PN ULRICA SYLVESTER ANTIS · TEAM G100</div>
+<div id="kp">📖 Kisah penuh di caption 👇</div>
+<div id="nt">Pengalaman individu. Hasil setiap orang berbeza.</div>
+<div id="tk"><div id="tkt"></div><div id="tkl">TERKINI</div></div>
+<div id="fl"></div>
+<script>
+const T=["SIMPAN EMAS SEJAK 2023", "HADIAH PERKAHWINAN ANAK", "GOLD BAR + RANTAI EMAS", "MENABUNG SIKIT-SIKIT DI GAP", "KONSISTEN"];
+const tkt=document.getElementById('tkt');tkt.textContent=('   ◆   '+T.join('   ◆   ')).repeat(4);
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x)), seg=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3), back=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+window.seek=function(t){
+  $('fl').style.opacity=1-eo(seg(t,0,.45));
+  $('bg').style.transform=`scale(${1.05+t*0.006})`;
+  $('gl').style.transform=`translate(${Math.sin(t*.5)*120}px,${Math.cos(t*.4)*80}px)`;
+  $('sw').style.left=(-600+1900*seg(t,.3,1.6))+'px';$('sw').style.opacity=seg(t,.3,1.6)<1?1:0;
+  const a=seg(t,.1,.55);$('live').style.opacity=a;$('live').style.transform=`scale(${1.5-.5*back(a)})`;
+  $('dot').style.opacity=Math.floor(t*2.5)%2?0.25:1;
+  const p=eo(seg(t,.6,1.3));$('phw').style.clipPath=`inset(0 ${100-100*p}% 0 0)`;
+  $('ph').style.transform=`scale(${1+t*0.008})`;
+  $('rec').style.opacity=(t<1.3)?0:(Math.floor(t*2)%2?0.3:1);
+  const b=seg(t,2.4,2.9);$('bd').style.opacity=b?1:0;$('bd').style.transform=`rotate(-2deg) scale(${back(b)})`;
+  
+  const g=eo(seg(t,4.4,4.8));$('tag').style.transform=`translateX(${-1100*(1-g)}px)`;
+  const h=eo(seg(t,4.6,5.2));$('hd').style.transform=`translateX(${-1100*(1-h)}px)`;
+  const s=eo(seg(t,6.0,6.5));$('sb').style.transform=`translateX(${1100*(1-s)}px)`;
+  $('who').style.opacity=seg(t,6.9,7.4);
+  const k=seg(t,8.4,8.9);$('kp').style.opacity=k?1:0;$('kp').style.transform=`scale(${back(k)*(t>9.2?1+0.03*Math.sin((t-9.2)*6):1)})`;
+  $('nt').style.opacity=seg(t,8.7,9.2);
+  tkt.style.transform=`translateX(${-((t*130)%1600)}px)`;
+};
+seek(0);
+</script></body></html>
